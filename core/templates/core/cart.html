@@ -1,0 +1,351 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Your Cart | CampusBite</title>
+
+    <link
+        rel="stylesheet"
+        href="{% static 'core/style.css' %}"
+    >
+
+</head>
+
+
+<body>
+
+
+<header class="navbar">
+
+    <div class="nav-container">
+
+        <a
+            href="{% url 'home' %}"
+            class="logo"
+        >
+            Campus<span>Bite</span>
+        </a>
+
+
+        <div class="nav-actions">
+
+            <a
+                href="{% url 'home' %}"
+                class="orders-link"
+            >
+                ← Continue Ordering
+            </a>
+
+
+            {% if user.is_authenticated %}
+
+                <a
+                    href="{% url 'logout' %}"
+                    class="login-btn"
+                >
+                    Logout
+                </a>
+
+            {% else %}
+
+                <a
+                    href="{% url 'login' %}"
+                    class="login-btn"
+                >
+                    Login
+                </a>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</header>
+
+
+<main class="cart-page">
+
+    <div class="cart-container">
+
+
+        <div class="cart-heading">
+
+            <span class="section-label">
+                YOUR ORDER
+            </span>
+
+            <h1>
+                Your Cart
+            </h1>
+
+        </div>
+
+
+        {% if cart_items %}
+
+
+        <div class="cart-layout">
+
+
+            <div class="cart-items">
+
+
+                {% for cart_item in cart_items %}
+
+
+                <article class="cart-item">
+
+
+                    <div class="cart-item-image">
+
+                        {% if cart_item.item.image %}
+
+                            <img
+                                src="{{ cart_item.item.image.url }}"
+                                alt="{{ cart_item.item.name }}"
+                            >
+
+                        {% else %}
+
+                            🍽️
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <div class="cart-item-info">
+
+                        <span>
+                            {{ cart_item.item.outlet.name }}
+                        </span>
+
+
+                        <h2>
+                            {{ cart_item.item.name }}
+                        </h2>
+
+
+                        {% if cart_item.customized %}
+
+                            <p>
+                                Size:
+                                {{ cart_item.size|title }}
+                            </p>
+
+                            <p>
+                                Crust:
+                                {{ cart_item.crust|title }}
+                            </p>
+
+
+                            {% if cart_item.toppings %}
+
+                                <p>
+                                    Toppings:
+                                    {{ cart_item.toppings|join:", " }}
+                                </p>
+
+                            {% endif %}
+
+                        {% endif %}
+
+
+                        <p>
+                            ₹{{ cart_item.unit_price }} each
+                        </p>
+
+
+                        <form
+                            method="POST"
+                            action="{% url 'update_cart' cart_item.cart_key %}"
+                            class="quantity-form"
+                        >
+
+                            {% csrf_token %}
+
+
+                            <button
+                                type="submit"
+                                name="quantity"
+                                value="{{ cart_item.quantity|add:'-1' }}"
+                                class="quantity-btn"
+                            >
+                                −
+                            </button>
+
+
+                            <span class="quantity-number">
+                                {{ cart_item.quantity }}
+                            </span>
+
+
+                            <button
+                                type="submit"
+                                name="quantity"
+                                value="{{ cart_item.quantity|add:'1' }}"
+                                class="quantity-btn"
+                            >
+                                +
+                            </button>
+
+                        </form>
+
+
+                    </div>
+
+
+                    <div class="cart-item-right">
+
+                        <strong>
+                            ₹{{ cart_item.subtotal }}
+                        </strong>
+
+
+                        <form
+                            method="POST"
+                            action="{% url 'remove_from_cart' cart_item.cart_key %}"
+                        >
+
+                            {% csrf_token %}
+
+                            <button
+                                type="submit"
+                                class="remove-cart-btn"
+                            >
+                                Remove
+                            </button>
+
+                        </form>
+
+                    </div>
+
+
+                </article>
+
+
+                {% endfor %}
+
+
+            </div>
+
+
+            <aside class="cart-summary">
+
+
+                <h2>
+                    Order Summary
+                </h2>
+
+
+                <div class="summary-row">
+
+                    <span>
+                        Subtotal
+                    </span>
+
+                    <strong>
+                        ₹{{ total }}
+                    </strong>
+
+                </div>
+
+
+                <div class="summary-row">
+
+                    <span>
+                        Pickup fee
+                    </span>
+
+                    <strong>
+                        ₹0
+                    </strong>
+
+                </div>
+
+
+                <div class="summary-divider"></div>
+
+
+                <div class="summary-total">
+
+                    <span>
+                        Total
+                    </span>
+
+                    <strong>
+                        ₹{{ total }}
+                    </strong>
+
+                </div>
+
+
+                <a
+                    href="{% url 'checkout' %}"
+                    class="checkout-btn"
+                >
+                    Proceed to Checkout
+                </a>
+
+
+                <small>
+                    Review your order before placing it.
+                </small>
+
+
+            </aside>
+
+
+        </div>
+
+
+        {% else %}
+
+
+        <div class="empty-cart">
+
+            <div class="empty-cart-icon">
+                🛒
+            </div>
+
+            <h2>
+                Your cart is empty
+            </h2>
+
+            <p>
+                Find something delicious on campus
+                and add it to your cart.
+            </p>
+
+            <a
+                href="{% url 'home' %}"
+                class="primary-btn"
+            >
+                Browse Food →
+            </a>
+
+        </div>
+
+
+        {% endif %}
+
+
+    </div>
+
+</main>
+
+
+</body>
+
+</html>

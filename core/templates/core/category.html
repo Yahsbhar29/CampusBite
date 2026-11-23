@@ -1,0 +1,409 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <!-- SEO TITLE -->
+    <title>{{ category_name }} Food at Bennett University | CampusBite</title>
+
+    <!-- SEO DESCRIPTION -->
+    <meta
+        name="description"
+        content="Explore {{ category_name|lower }} at Bennett University on CampusBite. Browse campus food outlets, discover menu items, check prices and order for convenient pickup."
+    >
+
+    <!-- SEARCH ENGINE INDEXING -->
+    <meta name="robots" content="index, follow">
+
+    <!-- OPEN GRAPH SEO -->
+    <meta property="og:type" content="website">
+
+    <meta
+        property="og:title"
+        content="{{ category_name }} Food at Bennett University | CampusBite"
+    >
+
+    <meta
+        property="og:description"
+        content="Discover {{ category_name|lower }} from campus food outlets at Bennett University with CampusBite."
+    >
+
+    <meta property="og:site_name" content="CampusBite">
+
+    <!-- TWITTER / X -->
+    <meta name="twitter:card" content="summary">
+
+    <meta
+        name="twitter:title"
+        content="{{ category_name }} | CampusBite"
+    >
+
+    <meta
+        name="twitter:description"
+        content="Explore {{ category_name|lower }} and order food from campus outlets at Bennett University."
+    >
+
+    <!-- EXISTING STYLESHEET -->
+    <link
+        rel="stylesheet"
+        href="{% static 'core/style.css' %}"
+    >
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+<header class="navbar">
+
+    <div class="nav-container">
+
+
+        <!-- LOGO -->
+
+        <a
+            href="{% url 'home' %}"
+            class="logo"
+        >
+            Campus<span>Bite</span>
+        </a>
+
+
+        <!-- SEARCH -->
+
+        <form
+            class="search-box"
+            action="{% url 'search' %}"
+            method="GET"
+        >
+
+            <svg viewBox="0 0 24 24">
+
+                <circle
+                    cx="11"
+                    cy="11"
+                    r="7"
+                ></circle>
+
+                <path
+                    d="M20 20l-4-4"
+                ></path>
+
+            </svg>
+
+
+            <input
+                type="text"
+                name="q"
+                placeholder="Search for food or outlets..."
+                aria-label="Search food and campus outlets"
+            >
+
+        </form>
+
+
+        <!-- NAV ACTIONS -->
+
+        <div class="nav-actions">
+
+
+            <!-- CART -->
+
+            <a
+                href="{% url 'cart' %}"
+                class="cart-icon"
+                aria-label="Cart"
+            >
+                🛒
+            </a>
+
+
+            <!-- LOGIN / LOGOUT -->
+
+            {% if user.is_authenticated %}
+
+                <a
+                    href="{% url 'logout' %}"
+                    class="login-btn"
+                >
+                    Logout
+                </a>
+
+            {% else %}
+
+                <a
+                    href="{% url 'login' %}"
+                    class="login-btn"
+                >
+                    Login
+                </a>
+
+            {% endif %}
+
+
+        </div>
+
+    </div>
+
+</header>
+
+
+
+<!-- =====================================================
+     MAIN CATEGORY PAGE
+===================================================== -->
+
+<main class="search-page">
+
+    <div class="section-container">
+
+
+        <!-- =================================================
+             PAGE HEADING
+        ================================================== -->
+
+        <div class="search-heading">
+
+
+            <span class="section-label">
+                CAMPUSBITE MENU
+            </span>
+
+
+            <h1>
+                {{ category_name }}
+            </h1>
+
+
+            <p>
+                Explore {{ category_name|lower }}
+                available from campus outlets.
+            </p>
+
+
+        </div>
+
+
+
+        <!-- =================================================
+             FOOD ITEMS
+        ================================================== -->
+
+        {% if items %}
+
+
+        <div class="search-results">
+
+
+            {% for item in items %}
+
+
+            <article class="food-result-card">
+
+
+                <!-- =========================================
+                     FOOD IMAGE
+                ========================================== -->
+
+                <div class="food-result-image">
+
+
+                    {% if item.image %}
+
+                        <img
+                            src="{{ item.image.url }}"
+                            alt="{{ item.name }} available at {{ item.outlet.name }} on CampusBite"
+                            loading="lazy"
+                        >
+
+                    {% else %}
+
+                        <span>
+                            🍽️
+                        </span>
+
+                    {% endif %}
+
+
+                </div>
+
+
+
+                <!-- =========================================
+                     FOOD INFORMATION
+                ========================================== -->
+
+                <div class="food-result-info">
+
+
+                    <div>
+
+
+                        <!-- CATEGORY -->
+
+                        <span class="result-category">
+                            {{ item.get_category_display }}
+                        </span>
+
+
+                        <!-- FOOD NAME -->
+
+                        <h2>
+                            {{ item.name }}
+                        </h2>
+
+
+                        <!-- DESCRIPTION -->
+
+                        {% if item.description %}
+
+                            <p>
+                                {{ item.description }}
+                            </p>
+
+                        {% else %}
+
+                            <p>
+                                Delicious food available
+                                at {{ item.outlet.name }}.
+                            </p>
+
+                        {% endif %}
+
+
+                        <!-- OUTLET -->
+
+                        <span class="result-outlet">
+                            {{ item.outlet.name }}
+                        </span>
+
+
+                    </div>
+
+
+
+                    <!-- =====================================
+                         PRICE + CART BUTTON
+                    ====================================== -->
+
+                    <div class="result-bottom">
+
+
+                        <!-- PRICE -->
+
+                        <strong>
+                            ₹{{ item.price }}
+                        </strong>
+
+
+
+                        <!-- =================================
+                             CUSTOMIZABLE ITEM
+                        ================================== -->
+
+                        {% if item.can_customize %}
+
+
+                            <a
+                                href="{% url 'pizza_customize' item.id %}"
+                                class="add-cart-btn"
+                            >
+                                Customize Pizza
+                            </a>
+
+
+                        <!-- =================================
+                             NORMAL ITEM
+                        ================================== -->
+
+                        {% else %}
+
+
+                            <a
+                                href="{% url 'add_to_cart' item.id %}"
+                                class="add-cart-btn"
+                            >
+                                Add to Cart
+                            </a>
+
+
+                        {% endif %}
+
+
+                    </div>
+
+
+                </div>
+
+
+            </article>
+
+
+            {% endfor %}
+
+
+        </div>
+
+
+        <!-- =================================================
+             NO ITEMS
+        ================================================== -->
+
+        {% else %}
+
+
+        <div class="no-results">
+
+
+            <div>
+                🍽️
+            </div>
+
+
+            <h2>
+                No {{ category_name|lower }} available
+            </h2>
+
+
+            <p>
+                There are currently no items in this category.
+            </p>
+
+
+            <a
+                href="{% url 'home' %}"
+                class="primary-btn"
+            >
+                Back to CampusBite
+            </a>
+
+
+        </div>
+
+
+        {% endif %}
+
+
+    </div>
+
+</main>
+
+
+</body>
+
+</html>

@@ -1,0 +1,115 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Login | CampusBite
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="{% static 'core/style.css' %}">
+
+</head>
+
+
+<body class="auth-body">
+
+
+<div class="auth-page">
+
+
+    <div class="auth-card">
+
+
+        <a href="/" class="logo auth-logo">
+            Campus<span>Bite</span>
+        </a>
+
+
+        <div class="auth-heading">
+
+            <h1>
+                Welcome back
+            </h1>
+
+            <p>
+                Login to continue ordering your campus food.
+            </p>
+
+        </div>
+
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+
+            {% if form.errors %}
+
+            <div class="form-error">
+
+                Username or password is incorrect.
+
+            </div>
+
+            {% endif %}
+
+
+            <div class="form-group">
+
+                <label>
+                    Username
+                </label>
+
+                {{ form.username }}
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Password
+                </label>
+
+                {{ form.password }}
+
+            </div>
+
+
+            <button
+                type="submit"
+                class="auth-button">
+
+                Login
+
+            </button>
+
+
+        </form>
+
+
+        <a href="/" class="back-home">
+            ← Back to CampusBite
+        </a>
+
+
+    </div>
+
+
+</div>
+
+
+</body>
+
+</html>

@@ -1,0 +1,976 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Customize {{ item.name }} | CampusBite</title>
+
+    <link rel="stylesheet" href="{% static 'core/style.css' %}">
+
+    <style>
+
+        .pizza-page {
+            min-height: 100vh;
+            background: #f6f8fb;
+            padding: 40px 20px 80px;
+        }
+
+        .pizza-container {
+            max-width: 1100px;
+            margin: auto;
+            background: white;
+            border-radius: 24px;
+            padding: 35px;
+            box-shadow: 0 10px 35px rgba(0,0,0,0.08);
+        }
+
+        .pizza-header {
+            margin-bottom: 30px;
+        }
+
+        .pizza-header h1 {
+            margin: 0;
+            font-size: 32px;
+        }
+
+        .pizza-header p {
+            color: #666;
+            margin-top: 8px;
+        }
+
+        .pizza-content {
+            display: grid;
+            grid-template-columns: 380px 1fr;
+            gap: 40px;
+        }
+
+        .pizza-image-card {
+            background: #f5f5f5;
+            border-radius: 20px;
+            min-height: 350px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .pizza-image-card img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+        }
+
+        .pizza-placeholder {
+            font-size: 100px;
+        }
+
+        .pizza-info h2 {
+            margin-top: 0;
+            font-size: 28px;
+        }
+
+        .pizza-description {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .base-price {
+            font-size: 24px;
+            font-weight: 700;
+            margin: 20px 0;
+        }
+
+        .section-title {
+            font-size: 19px;
+            font-weight: 700;
+            margin-top: 28px;
+            margin-bottom: 14px;
+        }
+
+        .option-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        .option-card {
+            position: relative;
+        }
+
+        .option-card input {
+            position: absolute;
+            opacity: 0;
+        }
+
+        .option-card label {
+            display: block;
+            border: 2px solid #e4e7ec;
+            border-radius: 12px;
+            padding: 15px;
+            cursor: pointer;
+            transition: 0.2s;
+            text-align: center;
+        }
+
+        .option-card input:checked + label {
+            border-color: #0066ff;
+            background: #eef5ff;
+        }
+
+        .option-name {
+            font-weight: 700;
+            display: block;
+        }
+
+        .option-price {
+            color: #666;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        .topping-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .topping-card {
+            border: 1px solid #e1e4e8;
+            border-radius: 10px;
+            padding: 12px;
+        }
+
+        .topping-card label {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .topping-left {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+        .topping-price {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .quantity-box {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-top: 12px;
+        }
+
+        .quantity-button {
+            width: 40px;
+            height: 40px;
+            border: none;
+            border-radius: 10px;
+            background: #eef2f7;
+            font-size: 22px;
+            cursor: pointer;
+        }
+
+        .quantity-number {
+            font-size: 20px;
+            font-weight: 700;
+            min-width: 25px;
+            text-align: center;
+        }
+
+        .order-bar {
+            margin-top: 35px;
+            padding-top: 25px;
+            border-top: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .total-label {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .total-price {
+            font-size: 30px;
+            font-weight: 800;
+        }
+
+        .add-pizza-button {
+            border: none;
+            background: #0066ff;
+            color: white;
+            padding: 16px 30px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .add-pizza-button:hover {
+            background: #0052cc;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            text-decoration: none;
+            color: #0066ff;
+            font-weight: 600;
+        }
+
+        @media (max-width: 800px) {
+
+            .pizza-content {
+                grid-template-columns: 1fr;
+            }
+
+            .option-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .topping-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .order-bar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .add-pizza-button {
+                width: 100%;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+<div class="pizza-page">
+
+    <div class="pizza-container">
+
+        <a href="javascript:history.back()" class="back-link">
+            ← Back
+        </a>
+
+        <div class="pizza-header">
+
+            <h1>Customize Your Pizza</h1>
+
+            <p>
+                Choose your size, crust, toppings and quantity.
+            </p>
+
+        </div>
+
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <div class="pizza-content">
+
+
+                <!-- LEFT SIDE -->
+
+                <div>
+
+                    <div class="pizza-image-card">
+
+                        {% if item.image %}
+
+                            <img
+                                src="{{ item.image.url }}"
+                                alt="{{ item.name }}"
+                            >
+
+                        {% else %}
+
+                            <div class="pizza-placeholder">
+                                🍕
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+
+                <!-- RIGHT SIDE -->
+
+                <div class="pizza-info">
+
+                    <h2>
+                        {{ item.name }}
+                    </h2>
+
+
+                    {% if item.description %}
+
+                        <p class="pizza-description">
+                            {{ item.description }}
+                        </p>
+
+                    {% endif %}
+
+
+                    <div class="base-price">
+
+                        Base Price:
+                        ₹<span id="base-price">{{ item.price }}</span>
+
+                    </div>
+
+
+                    <!-- SIZE -->
+
+                    <div class="section-title">
+                        Choose Size
+                    </div>
+
+
+                    <div class="option-grid">
+
+                        <div class="option-card">
+
+                            <input
+                                type="radio"
+                                name="size"
+                                id="regular"
+                                value="regular"
+                                data-price="0"
+                                checked
+                            >
+
+                            <label for="regular">
+
+                                <span class="option-name">
+                                    Regular
+                                </span>
+
+                                <span class="option-price">
+                                    +₹0
+                                </span>
+
+                            </label>
+
+                        </div>
+
+
+                        <div class="option-card">
+
+                            <input
+                                type="radio"
+                                name="size"
+                                id="medium"
+                                value="medium"
+                                data-price="80"
+                            >
+
+                            <label for="medium">
+
+                                <span class="option-name">
+                                    Medium
+                                </span>
+
+                                <span class="option-price">
+                                    +₹80
+                                </span>
+
+                            </label>
+
+                        </div>
+
+
+                        <div class="option-card">
+
+                            <input
+                                type="radio"
+                                name="size"
+                                id="large"
+                                value="large"
+                                data-price="160"
+                            >
+
+                            <label for="large">
+
+                                <span class="option-name">
+                                    Large
+                                </span>
+
+                                <span class="option-price">
+                                    +₹160
+                                </span>
+
+                            </label>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- CRUST -->
+
+                    <div class="section-title">
+                        Choose Crust
+                    </div>
+
+
+                    <div class="option-grid">
+
+                        <div class="option-card">
+
+                            <input
+                                type="radio"
+                                name="crust"
+                                id="hand_tossed"
+                                value="hand_tossed"
+                                data-price="0"
+                                checked
+                            >
+
+                            <label for="hand_tossed">
+
+                                <span class="option-name">
+                                    New Hand Tossed
+                                </span>
+
+                                <span class="option-price">
+                                    +₹0
+                                </span>
+
+                            </label>
+
+                        </div>
+
+
+                        <div class="option-card">
+
+                            <input
+                                type="radio"
+                                name="crust"
+                                id="fresh_pan"
+                                value="fresh_pan"
+                                data-price="40"
+                            >
+
+                            <label for="fresh_pan">
+
+                                <span class="option-name">
+                                    Fresh Pan
+                                </span>
+
+                                <span class="option-price">
+                                    +₹40
+                                </span>
+
+                            </label>
+
+                        </div>
+
+
+                        <div class="option-card">
+
+                            <input
+                                type="radio"
+                                name="crust"
+                                id="wheat_thin"
+                                value="wheat_thin"
+                                data-price="30"
+                            >
+
+                            <label for="wheat_thin">
+
+                                <span class="option-name">
+                                    Wheat Thin
+                                </span>
+
+                                <span class="option-price">
+                                    +₹30
+                                </span>
+
+                            </label>
+
+                        </div>
+
+
+                        <div class="option-card">
+
+                            <input
+                                type="radio"
+                                name="crust"
+                                id="cheese_burst"
+                                value="cheese_burst"
+                                data-price="90"
+                            >
+
+                            <label for="cheese_burst">
+
+                                <span class="option-name">
+                                    Cheese Burst
+                                </span>
+
+                                <span class="option-price">
+                                    +₹90
+                                </span>
+
+                            </label>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- TOPPINGS -->
+
+                    <div class="section-title">
+                        Add Toppings
+                    </div>
+
+
+                    <div class="topping-grid">
+
+
+                        <div class="topping-card">
+
+                            <label>
+
+                                <div class="topping-left">
+
+                                    <input
+                                        type="checkbox"
+                                        name="toppings"
+                                        value="onion"
+                                        data-price="20"
+                                    >
+
+                                    Onion
+
+                                </div>
+
+                                <span class="topping-price">
+                                    +₹20
+                                </span>
+
+                            </label>
+
+                        </div>
+
+
+                        <div class="topping-card">
+
+                            <label>
+
+                                <div class="topping-left">
+
+                                    <input
+                                        type="checkbox"
+                                        name="toppings"
+                                        value="capsicum"
+                                        data-price="20"
+                                    >
+
+                                    Capsicum
+
+                                </div>
+
+                                <span class="topping-price">
+                                    +₹20
+                                </span>
+
+                            </label>
+
+                        </div>
+
+
+                        <div class="topping-card">
+
+                            <label>
+
+                                <div class="topping-left">
+
+                                    <input
+                                        type="checkbox"
+                                        name="toppings"
+                                        value="corn"
+                                        data-price="25"
+                                    >
+
+                                    Sweet Corn
+
+                                </div>
+
+                                <span class="topping-price">
+                                    +₹25
+                                </span>
+
+                            </label>
+
+                        </div>
+
+
+                        <div class="topping-card">
+
+                            <label>
+
+                                <div class="topping-left">
+
+                                    <input
+                                        type="checkbox"
+                                        name="toppings"
+                                        value="mushroom"
+                                        data-price="30"
+                                    >
+
+                                    Mushroom
+
+                                </div>
+
+                                <span class="topping-price">
+                                    +₹30
+                                </span>
+
+                            </label>
+
+                        </div>
+
+
+                        <div class="topping-card">
+
+                            <label>
+
+                                <div class="topping-left">
+
+                                    <input
+                                        type="checkbox"
+                                        name="toppings"
+                                        value="black_olives"
+                                        data-price="30"
+                                    >
+
+                                    Black Olives
+
+                                </div>
+
+                                <span class="topping-price">
+                                    +₹30
+                                </span>
+
+                            </label>
+
+                        </div>
+
+
+                        <div class="topping-card">
+
+                            <label>
+
+                                <div class="topping-left">
+
+                                    <input
+                                        type="checkbox"
+                                        name="toppings"
+                                        value="jalapeno"
+                                        data-price="25"
+                                    >
+
+                                    Jalapeño
+
+                                </div>
+
+                                <span class="topping-price">
+                                    +₹25
+                                </span>
+
+                            </label>
+
+                        </div>
+
+
+                        <div class="topping-card">
+
+                            <label>
+
+                                <div class="topping-left">
+
+                                    <input
+                                        type="checkbox"
+                                        name="toppings"
+                                        value="paneer"
+                                        data-price="40"
+                                    >
+
+                                    Paneer
+
+                                </div>
+
+                                <span class="topping-price">
+                                    +₹40
+                                </span>
+
+                            </label>
+
+                        </div>
+
+
+                        <div class="topping-card">
+
+                            <label>
+
+                                <div class="topping-left">
+
+                                    <input
+                                        type="checkbox"
+                                        name="toppings"
+                                        value="extra_cheese"
+                                        data-price="50"
+                                    >
+
+                                    Extra Cheese
+
+                                </div>
+
+                                <span class="topping-price">
+                                    +₹50
+                                </span>
+
+                            </label>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- QUANTITY -->
+
+                    <div class="section-title">
+                        Quantity
+                    </div>
+
+
+                    <div class="quantity-box">
+
+                        <button
+                            type="button"
+                            class="quantity-button"
+                            onclick="changeQuantity(-1)"
+                        >
+                            −
+                        </button>
+
+
+                        <span
+                            class="quantity-number"
+                            id="quantityDisplay"
+                        >
+                            1
+                        </span>
+
+
+                        <button
+                            type="button"
+                            class="quantity-button"
+                            onclick="changeQuantity(1)"
+                        >
+                            +
+                        </button>
+
+                    </div>
+
+
+                    <input
+                        type="hidden"
+                        name="quantity"
+                        id="quantity"
+                        value="1"
+                    >
+
+
+                    <!-- TOTAL -->
+
+                    <div class="order-bar">
+
+                        <div>
+
+                            <div class="total-label">
+                                Total
+                            </div>
+
+                            <div class="total-price">
+                                ₹<span id="totalPrice">
+                                    {{ item.price }}
+                                </span>
+                            </div>
+
+                        </div>
+
+
+                        <button
+                            type="submit"
+                            class="add-pizza-button"
+                        >
+                            Add Pizza to Cart
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<script>
+
+    const basePrice = Number(
+        "{{ item.price }}"
+    );
+
+
+    function calculatePrice() {
+
+        let price = basePrice;
+
+
+        // Size
+
+        const selectedSize = document.querySelector(
+            'input[name="size"]:checked'
+        );
+
+        if (selectedSize) {
+
+            price += Number(
+                selectedSize.dataset.price
+            );
+
+        }
+
+
+        // Crust
+
+        const selectedCrust = document.querySelector(
+            'input[name="crust"]:checked'
+        );
+
+        if (selectedCrust) {
+
+            price += Number(
+                selectedCrust.dataset.price
+            );
+
+        }
+
+
+        // Toppings
+
+        const toppings = document.querySelectorAll(
+            'input[name="toppings"]:checked'
+        );
+
+        toppings.forEach(
+            function(topping) {
+
+                price += Number(
+                    topping.dataset.price
+                );
+
+            }
+        );
+
+
+        // Quantity
+
+        const quantity = Number(
+            document.getElementById("quantity").value
+        );
+
+
+        const total = price * quantity;
+
+
+        document.getElementById(
+            "totalPrice"
+        ).textContent = total.toFixed(2);
+
+    }
+
+
+    function changeQuantity(amount) {
+
+        const quantityInput =
+            document.getElementById("quantity");
+
+        let quantity =
+            Number(quantityInput.value);
+
+
+        quantity += amount;
+
+
+        if (quantity < 1) {
+
+            quantity = 1;
+
+        }
+
+
+        quantityInput.value = quantity;
+
+
+        document.getElementById(
+            "quantityDisplay"
+        ).textContent = quantity;
+
+
+        calculatePrice();
+
+    }
+
+
+    document.querySelectorAll(
+        'input[name="size"], input[name="crust"], input[name="toppings"]'
+    ).forEach(
+        function(input) {
+
+            input.addEventListener(
+                "change",
+                calculatePrice
+            );
+
+        }
+    );
+
+
+    calculatePrice();
+
+</script>
+
+
+</body>
+
+</html>

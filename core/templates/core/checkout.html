@@ -1,0 +1,246 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Checkout | CampusBite
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="{% static 'core/style.css' %}"
+    >
+
+</head>
+
+
+<body>
+
+
+<header class="navbar">
+
+    <div class="nav-container">
+
+        <a
+            href="{% url 'home' %}"
+            class="logo"
+        >
+            Campus<span>Bite</span>
+        </a>
+
+    </div>
+
+</header>
+
+
+<main class="cart-page">
+
+    <div class="cart-container">
+
+
+        <div class="cart-heading">
+
+            <span class="section-label">
+                CHECKOUT
+            </span>
+
+            <h1>
+                Review Your Order
+            </h1>
+
+            <p>
+                Make sure everything looks correct before
+                placing your order.
+            </p>
+
+        </div>
+
+
+        <div class="cart-layout">
+
+
+            <div class="cart-items">
+
+
+                {% for checkout_item in checkout_items %}
+
+
+                <article class="cart-item">
+
+
+                    <div class="cart-item-image">
+
+                        {% if checkout_item.item.image %}
+
+                            <img
+                                src="{{ checkout_item.item.image.url }}"
+                                alt="{{ checkout_item.item.name }}"
+                            >
+
+                        {% else %}
+
+                            🍽️
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <div class="cart-item-info">
+
+                        <span>
+                            {{ checkout_item.item.outlet.name }}
+                        </span>
+
+
+                        <h2>
+                            {{ checkout_item.item.name }}
+                        </h2>
+
+
+                        {% if checkout_item.customized %}
+
+                            <p>
+                                Size:
+                                {{ checkout_item.size|title }}
+                            </p>
+
+                            <p>
+                                Crust:
+                                {{ checkout_item.crust|title }}
+                            </p>
+
+
+                            {% if checkout_item.toppings %}
+
+                                <p>
+                                    Toppings:
+                                    {{ checkout_item.toppings|join:", " }}
+                                </p>
+
+                            {% endif %}
+
+                        {% endif %}
+
+
+                        <p>
+                            Quantity:
+                            {{ checkout_item.quantity }}
+                        </p>
+
+
+                    </div>
+
+
+                    <div class="cart-item-right">
+
+                        <strong>
+                            ₹{{ checkout_item.subtotal }}
+                        </strong>
+
+                    </div>
+
+
+                </article>
+
+
+                {% endfor %}
+
+
+            </div>
+
+
+            <aside class="cart-summary">
+
+
+                <h2>
+                    Order Summary
+                </h2>
+
+
+                <div class="summary-row">
+
+                    <span>
+                        Subtotal
+                    </span>
+
+                    <strong>
+                        ₹{{ total }}
+                    </strong>
+
+                </div>
+
+
+                <div class="summary-row">
+
+                    <span>
+                        Pickup fee
+                    </span>
+
+                    <strong>
+                        ₹0
+                    </strong>
+
+                </div>
+
+
+                <div class="summary-divider"></div>
+
+
+                <div class="summary-total">
+
+                    <span>
+                        Total
+                    </span>
+
+                    <strong>
+                        ₹{{ total }}
+                    </strong>
+
+                </div>
+
+
+                <form method="POST">
+
+                    {% csrf_token %}
+
+                    <button
+                        type="submit"
+                        class="checkout-btn"
+                    >
+                        Place Order
+                    </button>
+
+                </form>
+
+
+                <small>
+                    Your order will receive a digital
+                    pickup token after placement.
+                </small>
+
+
+            </aside>
+
+
+        </div>
+
+
+    </div>
+
+</main>
+
+
+</body>
+
+</html>

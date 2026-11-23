@@ -1,0 +1,939 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <!-- SEO TITLE -->
+    <title>CampusBite | Food Ordering at Bennett University</title>
+
+    <!-- SEO DESCRIPTION -->
+    <meta
+        name="description"
+        content="Order food online at Bennett University with CampusBite. Explore campus food outlets, browse menus, skip queues and enjoy convenient food pickup."
+    >
+
+    <!-- SEARCH ENGINE INDEXING -->
+    <meta name="robots" content="index, follow">
+
+    <!-- SOCIAL SHARING -->
+    <meta property="og:type" content="website">
+    <meta property="og:title"
+          content="CampusBite | Bennett University Food Ordering">
+    <meta property="og:description"
+          content="Explore campus food outlets and order your favourite meals with CampusBite.">
+
+    <!-- ADDITIONAL SEO / SOCIAL SHARING -->
+    <meta property="og:site_name" content="CampusBite">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="CampusBite | Food Ordering at Bennett University">
+    <meta name="twitter:description" content="Browse campus food outlets and order food for convenient pickup at Bennett University.">
+
+    <!-- EXISTING STYLESHEET -->
+    <link
+        rel="stylesheet"
+        href="{% static 'core/style.css' %}"
+    >
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+<header class="navbar">
+
+    <div class="nav-container">
+
+
+        <a href="{% url 'home' %}" class="logo">
+            Campus<span>Bite</span>
+        </a>
+
+
+        <!-- SEARCH -->
+
+        <form
+            class="search-box"
+            action="{% url 'search' %}"
+            method="GET"
+        >
+
+            <svg viewBox="0 0 24 24">
+
+                <circle
+                    cx="11"
+                    cy="11"
+                    r="7"
+                ></circle>
+
+                <path d="M20 20l-4-4"></path>
+
+            </svg>
+
+
+            <input
+                type="text"
+                name="q"
+                placeholder="Search for food or outlets..."
+                aria-label="Search campus food and outlets"
+            >
+
+        </form>
+
+
+        <div class="nav-actions">
+
+
+            <!-- MY ORDERS -->
+
+            <a href="#" class="orders-link">
+                My Orders
+            </a>
+
+
+            <!-- CART -->
+
+            <a
+                href="{% url 'cart' %}"
+                class="cart-icon"
+            >
+
+                <svg viewBox="0 0 24 24">
+
+                    <path
+                        d="M6 6h15l-1.5 9h-12z"
+                    ></path>
+
+                    <path
+                        d="M6 6L5 3H2"
+                    ></path>
+
+                    <circle
+                        cx="9"
+                        cy="20"
+                        r="1.5"
+                    ></circle>
+
+                    <circle
+                        cx="18"
+                        cy="20"
+                        r="1.5"
+                    ></circle>
+
+                </svg>
+
+                <span>0</span>
+
+            </a>
+
+
+            <!-- LOGIN / LOGOUT -->
+
+            {% if user.is_authenticated %}
+
+                <a
+                    href="{% url 'logout' %}"
+                    class="login-btn"
+                >
+                    Logout
+                </a>
+
+            {% else %}
+
+                <a
+                    href="{% url 'login' %}"
+                    class="login-btn"
+                >
+                    Login
+                </a>
+
+            {% endif %}
+
+
+        </div>
+
+    </div>
+
+</header>
+
+
+
+<!-- =====================================================
+     MAIN
+===================================================== -->
+
+<main>
+
+
+<!-- =====================================================
+     HERO
+===================================================== -->
+
+<section class="food-hero">
+
+    <div class="hero-inner">
+
+
+        <div class="hero-text">
+
+
+            <div class="campus-badge">
+
+                <span></span>
+
+                BENNETT UNIVERSITY CAMPUS
+
+            </div>
+
+
+            <h1>
+
+                Hungry?
+
+                <br>
+
+                <span>We've got you.</span>
+
+            </h1>
+
+
+            <p>
+
+                Order from your favourite campus outlets,
+                skip the queue and pick up when your food is ready.
+
+            </p>
+
+
+            <!-- HERO SEARCH -->
+
+            <form
+                class="hero-search"
+                action="{% url 'search' %}"
+                method="GET"
+            >
+
+                <svg viewBox="0 0 24 24">
+
+                    <circle
+                        cx="11"
+                        cy="11"
+                        r="7"
+                    ></circle>
+
+                    <path
+                        d="M20 20l-4-4"
+                    ></path>
+
+                </svg>
+
+
+                <input
+                    type="text"
+                    name="q"
+                    placeholder="Search pizza, Maggi, dosa, burger..."
+                    aria-label="Search food on CampusBite"
+                    required
+                >
+
+
+                <button type="submit">
+                    Search
+                </button>
+
+            </form>
+
+
+            <!-- QUICK LINKS -->
+
+            <div class="quick-links">
+
+                <span>Popular:</span>
+
+
+                <a href="{% url 'category' 'pizza' %}">
+                    Pizza
+                </a>
+
+
+                <a href="{% url 'category' 'maggi' %}">
+                    Maggi
+                </a>
+
+
+                <a href="{% url 'search' %}?q=dosa">
+                    Dosa
+                </a>
+
+
+                <a href="{% url 'category' 'chinese' %}">
+                    Chinese
+                </a>
+
+
+                <a href="{% url 'category' 'sandwich' %}">
+                    Sandwiches
+                </a>
+
+            </div>
+
+
+        </div>
+
+
+
+        <div class="hero-food-image">
+
+            <div class="food-image-card">
+
+                <div class="food-overlay">
+
+                    <span class="food-tag">
+                        CAMPUS FAVOURITE
+                    </span>
+
+                    <h3>
+                        Order your favourites.
+                    </h3>
+
+                    <p>
+                        Freshly prepared. Ready when you are.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     CATEGORIES
+===================================================== -->
+
+<section class="categories-section">
+
+    <div class="section-container">
+
+
+        <div class="section-header">
+
+            <div>
+
+                <span class="section-label">
+                    WHAT ARE YOU CRAVING?
+                </span>
+
+                <h2>
+                    Explore by category
+                </h2>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="category-list">
+
+
+            <!-- PIZZA -->
+
+            <a
+                href="{% url 'category' 'pizza' %}"
+                class="category-card"
+            >
+
+                <div class="category-image pizza">
+                    🍕
+                </div>
+
+                <span>
+                    Pizza
+                </span>
+
+            </a>
+
+
+
+            <!-- BURGER -->
+
+            <a
+                href="{% url 'category' 'burger' %}"
+                class="category-card"
+            >
+
+                <div class="category-image burger">
+                    🍔
+                </div>
+
+                <span>
+                    Burgers
+                </span>
+
+            </a>
+
+
+
+            <!-- INDIAN -->
+
+            <a
+                href="{% url 'category' 'indian' %}"
+                class="category-card"
+            >
+
+                <div class="category-image indian">
+                    🥘
+                </div>
+
+                <span>
+                    Indian
+                </span>
+
+            </a>
+
+
+
+            <!-- CHINESE -->
+
+            <a
+                href="{% url 'category' 'chinese' %}"
+                class="category-card"
+            >
+
+                <div class="category-image chinese">
+                    🍜
+                </div>
+
+                <span>
+                    Chinese
+                </span>
+
+            </a>
+
+
+
+            <!-- MAGGI -->
+
+            <a
+                href="{% url 'category' 'maggi' %}"
+                class="category-card"
+            >
+
+                <div class="category-image maggi">
+                    🍝
+                </div>
+
+                <span>
+                    Maggi
+                </span>
+
+            </a>
+
+
+
+            <!-- SNACKS -->
+
+            <a
+                href="{% url 'category' 'snacks' %}"
+                class="category-card"
+            >
+
+                <div class="category-image snacks">
+                    🥟
+                </div>
+
+                <span>
+                    Snacks
+                </span>
+
+            </a>
+
+
+
+            <!-- BEVERAGES -->
+
+            <a
+                href="{% url 'category' 'beverages' %}"
+                class="category-card"
+            >
+
+                <div class="category-image drinks">
+                    🥤
+                </div>
+
+                <span>
+                    Beverages
+                </span>
+
+            </a>
+
+
+
+            <!-- DESSERTS -->
+
+            <a
+                href="{% url 'category' 'desserts' %}"
+                class="category-card"
+            >
+
+                <div class="category-image dessert">
+                    🍰
+                </div>
+
+                <span>
+                    Desserts
+                </span>
+
+            </a>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     OUTLETS
+===================================================== -->
+
+<section
+    class="outlets-section"
+    id="outlets"
+>
+
+    <div class="section-container">
+
+
+        <div class="section-header">
+
+            <div>
+
+                <span class="section-label">
+                    CAMPUS FOOD
+                </span>
+
+                <h2>
+                    Popular outlets
+                </h2>
+
+                <p>
+                    Find your favourite places to eat on campus.
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="outlet-grid">
+
+
+            {% for outlet in outlets %}
+
+
+            <article class="food-outlet-card">
+
+
+                <a
+                    href="{% url 'outlet_detail' outlet.id %}"
+                    style="text-decoration: none; color: inherit;"
+                >
+
+
+                    <div class="outlet-photo">
+
+
+                        {% if outlet.image %}
+
+                            <img
+                                src="{{ outlet.image.url }}"
+                                alt="{{ outlet.name }} food outlet at Bennett University"
+                                loading="lazy"
+                            >
+
+                        {% else %}
+
+                            <div class="outlet-placeholder">
+
+                                <span>
+                                    🍽️
+                                </span>
+
+                            </div>
+
+                        {% endif %}
+
+
+                        <span class="open-badge">
+
+                            <i></i>
+
+                            Open
+
+                        </span>
+
+
+                    </div>
+
+
+
+                    <div class="outlet-info">
+
+
+                        <div class="outlet-name-row">
+
+                            <h3>
+                                {{ outlet.name }}
+                            </h3>
+
+                            <span class="rating">
+                                ★ 4.2
+                            </span>
+
+                        </div>
+
+
+                        <p>
+                            {{ outlet.description }}
+                        </p>
+
+
+                        <div class="outlet-bottom">
+
+                            <span>
+                                Campus outlet
+                            </span>
+
+                            <span>
+                                View Menu →
+                            </span>
+
+                        </div>
+
+
+                    </div>
+
+
+                </a>
+
+
+            </article>
+
+
+            {% empty %}
+
+
+            <div class="empty-state">
+
+                <span>
+                    🍽️
+                </span>
+
+                <h3>
+                    No outlets available
+                </h3>
+
+                <p>
+                    Campus food outlets will appear here.
+                </p>
+
+            </div>
+
+
+            {% endfor %}
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     PROMO
+===================================================== -->
+
+<section class="promo-section">
+
+    <div class="promo-container">
+
+
+        <div class="promo-content">
+
+            <span class="promo-label">
+                CAMPUSBITE PICKUP
+            </span>
+
+
+            <h2>
+
+                Order now.
+
+                <br>
+
+                Pick up when it's ready.
+
+            </h2>
+
+
+            <p>
+
+                No standing in long queues.
+                Get your digital pickup token and collect
+                your food directly from the outlet.
+
+            </p>
+
+
+            <a
+                href="#outlets"
+                class="promo-button"
+            >
+                Start Ordering →
+            </a>
+
+        </div>
+
+
+
+        <div class="promo-token">
+
+            <div class="token-card">
+
+
+                <div class="token-top">
+
+                    <strong>
+                        CampusBite
+                    </strong>
+
+                    <span>
+                        ✓ READY
+                    </span>
+
+                </div>
+
+
+                <p>
+                    Southern Stories
+                </p>
+
+
+                <small>
+                    YOUR PICKUP TOKEN
+                </small>
+
+
+                <strong class="big-token">
+                    CB-127
+                </strong>
+
+
+                <div class="token-location">
+
+                    📍
+
+                    Southern Stories Counter
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     HOW IT WORKS
+===================================================== -->
+
+<section
+    class="how-section"
+    id="how-it-works"
+>
+
+    <div class="section-container">
+
+
+        <div class="section-header centered">
+
+            <span class="section-label">
+                HOW IT WORKS
+            </span>
+
+            <h2>
+                Food in four simple steps
+            </h2>
+
+        </div>
+
+
+
+        <div class="steps">
+
+
+            <div class="step">
+
+                <div class="step-number">
+                    1
+                </div>
+
+                <h3>
+                    Choose
+                </h3>
+
+                <p>
+                    Pick an outlet and explore its menu.
+                </p>
+
+            </div>
+
+
+            <div class="step">
+
+                <div class="step-number">
+                    2
+                </div>
+
+                <h3>
+                    Order
+                </h3>
+
+                <p>
+                    Add your favourite items to your cart.
+                </p>
+
+            </div>
+
+
+            <div class="step">
+
+                <div class="step-number">
+                    3
+                </div>
+
+                <h3>
+                    Get your token
+                </h3>
+
+                <p>
+                    Receive a digital pickup token.
+                </p>
+
+            </div>
+
+
+            <div class="step">
+
+                <div class="step-number">
+                    4
+                </div>
+
+                <h3>
+                    Pick up
+                </h3>
+
+                <p>
+                    Show your token and collect your food.
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+</main>
+
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer>
+
+    <div class="footer-container">
+
+
+        <div>
+
+            <a
+                href="{% url 'home' %}"
+                class="logo footer-logo"
+            >
+                Campus<span>Bite</span>
+            </a>
+
+            <p>
+                Campus food, without the queue.
+            </p>
+
+        </div>
+
+
+        <div class="footer-links">
+
+            <a href="#outlets">
+                Outlets
+            </a>
+
+            <a href="#how-it-works">
+                How It Works
+            </a>
+
+            <a href="{% url 'cart' %}">
+                Cart
+            </a>
+
+        </div>
+
+
+        <span class="copyright">
+            © 2026 CampusBite
+        </span>
+
+
+    </div>
+
+</footer>
+
+
+</body>
+</html>

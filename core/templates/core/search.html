@@ -1,0 +1,345 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+
+        {% if query %}
+
+            {{ query }} | CampusBite
+
+        {% else %}
+
+            Search | CampusBite
+
+        {% endif %}
+
+    </title>
+
+
+    <link
+        rel="stylesheet"
+        href="{% static 'core/style.css' %}"
+    >
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+<header class="navbar">
+
+    <div class="nav-container">
+
+
+        <a
+            href="{% url 'home' %}"
+            class="logo"
+        >
+            Campus<span>Bite</span>
+        </a>
+
+
+        <form
+            class="search-box"
+            action="{% url 'search' %}"
+            method="GET"
+        >
+
+            <svg viewBox="0 0 24 24">
+
+                <circle
+                    cx="11"
+                    cy="11"
+                    r="7"
+                ></circle>
+
+                <path
+                    d="M20 20l-4-4"
+                ></path>
+
+            </svg>
+
+
+            <input
+                type="text"
+                name="q"
+                value="{{ query }}"
+                placeholder="Search for food or outlets..."
+            >
+
+        </form>
+
+
+        <div class="nav-actions">
+
+
+            <a
+                href="{% url 'cart' %}"
+                class="cart-icon"
+            >
+                🛒
+            </a>
+
+
+            {% if user.is_authenticated %}
+
+                <a
+                    href="{% url 'logout' %}"
+                    class="login-btn"
+                >
+                    Logout
+                </a>
+
+            {% else %}
+
+                <a
+                    href="{% url 'login' %}"
+                    class="login-btn"
+                >
+                    Login
+                </a>
+
+            {% endif %}
+
+
+        </div>
+
+    </div>
+
+</header>
+
+
+
+<!-- =====================================================
+     SEARCH PAGE
+===================================================== -->
+
+<main class="search-page">
+
+    <div class="section-container">
+
+
+        <div class="search-heading">
+
+
+            {% if query %}
+
+                <span class="section-label">
+                    SEARCH RESULTS
+                </span>
+
+                <h1>
+                    Results for "{{ query }}"
+                </h1>
+
+                <p>
+                    Find food available from campus outlets.
+                </p>
+
+            {% else %}
+
+                <span class="section-label">
+                    CAMPUSBITE
+                </span>
+
+                <h1>
+                    Search Food
+                </h1>
+
+            {% endif %}
+
+
+        </div>
+
+
+
+        {% if items %}
+
+
+        <div class="search-results">
+
+
+            {% for item in items %}
+
+
+            <article class="food-result-card">
+
+
+                <div class="food-result-image">
+
+                    {% if item.image %}
+
+                        <img
+                            src="{{ item.image.url }}"
+                            alt="{{ item.name }}"
+                        >
+
+                    {% else %}
+
+                        <span>
+                            🍽️
+                        </span>
+
+                    {% endif %}
+
+                </div>
+
+
+
+                <div class="food-result-info">
+
+
+                    <div>
+
+                        <span class="result-category">
+                            {{ item.get_category_display }}
+                        </span>
+
+
+                        <h2>
+                            {{ item.name }}
+                        </h2>
+
+
+                        {% if item.description %}
+
+                            <p>
+                                {{ item.description }}
+                            </p>
+
+                        {% endif %}
+
+
+                        <span class="result-outlet">
+                            {{ item.outlet.name }}
+                        </span>
+
+                    </div>
+
+
+
+                    <div class="result-bottom">
+
+
+                        <strong>
+                            ₹{{ item.price }}
+                        </strong>
+
+
+                        {% if item.can_customize %}
+
+                            <a
+                                href="{% url 'pizza_customize' item.id %}"
+                                class="add-cart-btn"
+                            >
+                                Customize Pizza
+                            </a>
+
+                        {% else %}
+
+                            <a
+                                href="{% url 'add_to_cart' item.id %}"
+                                class="add-cart-btn"
+                            >
+                                Add to Cart
+                            </a>
+
+                        {% endif %}
+
+
+                    </div>
+
+
+                </div>
+
+
+            </article>
+
+
+            {% endfor %}
+
+
+        </div>
+
+
+        {% elif query %}
+
+
+        <div class="no-results">
+
+
+            <div>
+                🔎
+            </div>
+
+
+            <h2>
+                No food found
+            </h2>
+
+
+            <p>
+                We couldn't find "{{ query }}".
+                Try searching for another food item or outlet.
+            </p>
+
+
+            <a
+                href="{% url 'home' %}"
+                class="primary-btn"
+            >
+                Back to CampusBite
+            </a>
+
+
+        </div>
+
+
+        {% else %}
+
+
+        <div class="no-results">
+
+            <div>
+                🍽️
+            </div>
+
+            <h2>
+                What are you craving?
+            </h2>
+
+            <p>
+                Search for pizza, Maggi, dosa, Chinese food,
+                sandwiches and more.
+            </p>
+
+        </div>
+
+
+        {% endif %}
+
+
+    </div>
+
+</main>
+
+
+</body>
+
+</html>

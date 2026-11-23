@@ -1,0 +1,112 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Order Confirmed | CampusBite
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="{% static 'core/style.css' %}"
+    >
+
+</head>
+
+
+<body class="auth-body">
+
+
+<div class="auth-page">
+
+    <div class="auth-card">
+
+
+        <div class="empty-cart-icon">
+            ✓
+        </div>
+
+
+        <div class="auth-heading">
+
+            <h1>
+                Order Confirmed!
+            </h1>
+
+            <p>
+                Your CampusBite order has been placed successfully.
+            </p>
+
+        </div>
+
+
+        <div class="token-card">
+
+
+            <div class="token-top">
+
+                <strong>
+                    CampusBite
+                </strong>
+
+                <span>
+                    ORDER PLACED
+                </span>
+
+            </div>
+
+
+            <p>
+                Your Pickup Token
+            </p>
+
+
+            <strong class="big-token">
+                {{ order.pickup_token }}
+            </strong>
+
+
+            <div class="token-location">
+
+                Total:
+                ₹{{ order.total }}
+
+            </div>
+
+
+        </div>
+
+
+        <p style="margin-top: 20px;">
+
+            Show this token at the outlet
+            when your order is ready.
+
+        </p>
+
+
+        <a
+            href="{% url 'home' %}"
+            class="primary-btn"
+        >
+            Continue Ordering
+        </a>
+
+
+    </div>
+
+</div>
+
+
+</body>
+</html>

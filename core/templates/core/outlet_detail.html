@@ -1,0 +1,413 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <!-- SEO TITLE -->
+    <title>{{ outlet.name }} Menu at Bennett University | CampusBite</title>
+
+    <!-- SEO DESCRIPTION -->
+    <meta
+        name="description"
+        content="Explore the {{ outlet.name }} menu at Bennett University on CampusBite. Browse food and beverages, check menu prices and order your favourite items for convenient campus pickup."
+    >
+
+    <!-- SEARCH ENGINE INDEXING -->
+    <meta name="robots" content="index, follow">
+
+    <!-- OPEN GRAPH SEO -->
+    <meta property="og:type" content="website">
+
+    <meta
+        property="og:title"
+        content="{{ outlet.name }} Menu at Bennett University | CampusBite"
+    >
+
+    <meta
+        property="og:description"
+        content="Discover food and beverages from {{ outlet.name }} at Bennett University. Explore the menu and order through CampusBite."
+    >
+
+    <meta property="og:site_name" content="CampusBite">
+
+    <!-- TWITTER / X -->
+    <meta name="twitter:card" content="summary">
+
+    <meta
+        name="twitter:title"
+        content="{{ outlet.name }} Menu | CampusBite"
+    >
+
+    <meta
+        name="twitter:description"
+        content="Browse the {{ outlet.name }} menu and order food for campus pickup at Bennett University."
+    >
+
+    <!-- EXISTING STYLESHEET -->
+    <link
+        rel="stylesheet"
+        href="{% static 'core/style.css' %}"
+    >
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+<header class="navbar">
+
+    <div class="nav-container">
+
+
+        <!-- LOGO -->
+
+        <a
+            href="{% url 'home' %}"
+            class="logo"
+        >
+            Campus<span>Bite</span>
+        </a>
+
+
+        <!-- SEARCH -->
+
+        <form
+            class="search-box"
+            action="{% url 'search' %}"
+            method="GET"
+        >
+
+            <svg viewBox="0 0 24 24">
+
+                <circle
+                    cx="11"
+                    cy="11"
+                    r="7"
+                ></circle>
+
+                <path
+                    d="M20 20l-4-4"
+                ></path>
+
+            </svg>
+
+
+            <input
+                type="text"
+                name="q"
+                placeholder="Search for food or outlets..."
+                aria-label="Search food and campus outlets"
+            >
+
+        </form>
+
+
+        <!-- NAVIGATION ACTIONS -->
+
+        <div class="nav-actions">
+
+
+            <!-- CART -->
+
+            <a
+                href="{% url 'cart' %}"
+                class="cart-icon"
+                aria-label="Cart"
+            >
+                🛒
+            </a>
+
+
+            <!-- LOGIN / LOGOUT -->
+
+            {% if user.is_authenticated %}
+
+                <a
+                    href="{% url 'logout' %}"
+                    class="login-btn"
+                >
+                    Logout
+                </a>
+
+            {% else %}
+
+                <a
+                    href="{% url 'login' %}"
+                    class="login-btn"
+                >
+                    Login
+                </a>
+
+            {% endif %}
+
+
+        </div>
+
+    </div>
+
+</header>
+
+
+
+<!-- =====================================================
+     OUTLET MENU
+===================================================== -->
+
+<main class="search-page">
+
+    <div class="section-container">
+
+
+        <!-- =================================================
+             OUTLET HEADER
+        ================================================== -->
+
+        <div class="search-heading">
+
+
+            <span class="section-label">
+                CAMPUS OUTLET
+            </span>
+
+
+            <h1>
+                {{ outlet.name }}
+            </h1>
+
+
+            {% if outlet.description %}
+
+                <p>
+                    {{ outlet.description }}
+                </p>
+
+            {% else %}
+
+                <p>
+                    Explore food and beverages available
+                    at {{ outlet.name }}.
+                </p>
+
+            {% endif %}
+
+
+        </div>
+
+
+
+        <!-- =================================================
+             MENU ITEMS
+        ================================================== -->
+
+        {% if items %}
+
+
+        <div class="search-results">
+
+
+            {% for item in items %}
+
+
+            <article class="food-result-card">
+
+
+                <!-- =========================================
+                     FOOD IMAGE
+                ========================================== -->
+
+                <div class="food-result-image">
+
+
+                    {% if item.image %}
+
+                        <img
+                            src="{{ item.image.url }}"
+                            alt="{{ item.name }} available at {{ outlet.name }} on CampusBite"
+                            loading="lazy"
+                        >
+
+                    {% else %}
+
+                        <span>
+                            🍽️
+                        </span>
+
+                    {% endif %}
+
+
+                </div>
+
+
+
+                <!-- =========================================
+                     FOOD INFORMATION
+                ========================================== -->
+
+                <div class="food-result-info">
+
+
+                    <div>
+
+
+                        <!-- CATEGORY -->
+
+                        <span class="result-category">
+                            {{ item.get_category_display }}
+                        </span>
+
+
+                        <!-- FOOD NAME -->
+
+                        <h2>
+                            {{ item.name }}
+                        </h2>
+
+
+                        <!-- DESCRIPTION -->
+
+                        {% if item.description %}
+
+                            <p>
+                                {{ item.description }}
+                            </p>
+
+                        {% else %}
+
+                            <p>
+                                Delicious food available
+                                at {{ outlet.name }}.
+                            </p>
+
+                        {% endif %}
+
+
+                    </div>
+
+
+
+                    <!-- =====================================
+                         PRICE + ACTION
+                    ====================================== -->
+
+                    <div class="result-bottom">
+
+
+                        <!-- PRICE -->
+
+                        <strong>
+                            ₹{{ item.price }}
+                        </strong>
+
+
+
+                        <!-- =================================
+                             CUSTOMIZABLE ITEM
+                        ================================== -->
+
+                        {% if item.can_customize %}
+
+
+                            <a
+                                href="{% url 'pizza_customize' item.id %}"
+                                class="add-cart-btn"
+                            >
+                                Customize Pizza
+                            </a>
+
+
+                        <!-- =================================
+                             NORMAL ITEM
+                        ================================== -->
+
+                        {% else %}
+
+
+                            <a
+                                href="{% url 'add_to_cart' item.id %}"
+                                class="add-cart-btn"
+                            >
+                                Add to Cart
+                            </a>
+
+
+                        {% endif %}
+
+
+                    </div>
+
+
+                </div>
+
+
+            </article>
+
+
+            {% endfor %}
+
+
+        </div>
+
+
+        <!-- =================================================
+             NO MENU ITEMS
+        ================================================== -->
+
+        {% else %}
+
+
+        <div class="no-results">
+
+
+            <div>
+                🍽️
+            </div>
+
+
+            <h2>
+                Menu coming soon
+            </h2>
+
+
+            <p>
+                {{ outlet.name }} does not have any available
+                menu items yet.
+            </p>
+
+
+            <a
+                href="{% url 'home' %}"
+                class="primary-btn"
+            >
+                Back to CampusBite
+            </a>
+
+
+        </div>
+
+
+        {% endif %}
+
+
+    </div>
+
+</main>
+
+
+</body>
+
+</html>
