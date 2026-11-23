@@ -37,3 +37,4 @@ media/
 *.egg-info/
 dist/
 build/
+backups/
