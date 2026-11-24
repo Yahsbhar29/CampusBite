@@ -1,0 +1,18 @@
+{% if ga4_local_test_enabled %}
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-E83V005MP2"></script>
+<script>
+    window.dataLayer = window.dataLayer || [];
+
+    function gtag() {
+        dataLayer.push(arguments);
+    }
+
+    gtag('js', new Date());
+
+    gtag('config', 'G-E83V005MP2', {
+        send_page_view: false,
+        allow_google_signals: false,
+        allow_ad_personalization_signals: false
+    });
+</script>
+{% endif %}
