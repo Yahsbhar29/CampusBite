@@ -41,7 +41,7 @@
     <!-- EXISTING STYLESHEET -->
     <link
         rel="stylesheet"
-        href="{% static 'core/style.min.css' %}"
+        href="{% static 'core/style.min.css' %}?v=20261125-2"
     >
 
     <!-- SEO STRUCTURED DATA -->
@@ -106,7 +106,7 @@
 
             <!-- MY ORDERS -->
 
-            <a href="#" class="orders-link">
+            <a href="{% url 'my_orders' %}" class="orders-link">
                 My Orders
             </a>
 
@@ -142,7 +142,7 @@
 
                 </svg>
 
-                <span>0</span>
+                <span>{{ cart_count }}</span>
 
             </a>
 

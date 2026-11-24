@@ -1,0 +1,154 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Orders | CampusBite</title>
+
+    <meta name="description" content="View your CampusBite order history and pickup tokens.">
+    <meta name="robots" content="noindex, nofollow">
+
+    <link rel="stylesheet" href="{% static 'core/style.min.css' %}?v=20261125-2">
+    <link rel="icon" type="image/svg+xml" href="{% static 'core/favicon.svg' %}">
+</head>
+
+<body class="history-body">
+
+    <header class="history-header">
+        <nav class="history-nav">
+
+            <a href="{% url 'home' %}" class="history-logo">
+                Campus<span>Bite</span>
+            </a>
+
+            <div class="history-nav-actions">
+                <a href="{% url 'home' %}">Continue Ordering</a>
+                <a href="{% url 'logout' %}" class="history-logout">Logout</a>
+            </div>
+
+        </nav>
+    </header>
+
+    <main class="history-container">
+
+        <div class="history-heading">
+            <span>YOUR ACCOUNT</span>
+            <h1>My Orders</h1>
+            <p>Track your orders and find your pickup tokens.</p>
+        </div>
+
+        {% for order in orders %}
+
+        <article class="history-card">
+
+            <div class="history-card-header">
+
+                <div>
+                    <h2>Order #{{ order.id }}</h2>
+                    <p>{{ order.created_at|date:"d M Y, h:i A" }}</p>
+                </div>
+
+                <span class="history-status status-{{ order.status }}">
+                    {{ order.get_status_display }}
+                </span>
+
+            </div>
+
+            <div class="history-card-content">
+
+                <div class="history-items">
+
+                    {% for item in order.items.all %}
+
+                    <div class="history-item">
+
+                        <div class="history-item-icon">🍽️</div>
+
+                        <div class="history-item-details">
+
+                            <span class="history-outlet">
+                                {% if item.menu_item %}
+                                    {{ item.menu_item.outlet.name }}
+                                {% else %}
+                                    Outlet unavailable
+                                {% endif %}
+                            </span>
+
+                            <h3>{{ item.item_name }}</h3>
+
+                            <p>Quantity: {{ item.quantity }}</p>
+
+                            {% if item.customization %}
+                            <div class="history-customization">
+
+                                {% if item.customization.size %}
+                                    <p>Size: {{ item.customization.size }}</p>
+                                {% endif %}
+
+                                {% if item.customization.crust %}
+                                    <p>Crust: {{ item.customization.crust }}</p>
+                                {% endif %}
+
+                                {% if item.customization.toppings %}
+                                    <p>Toppings: {{ item.customization.toppings|join:", " }}</p>
+                                {% endif %}
+
+                            </div>
+                            {% endif %}
+
+                        </div>
+
+                        <strong>₹{{ item.subtotal }}</strong>
+
+                    </div>
+
+                    {% endfor %}
+
+                    <div class="history-total">
+                        <span>Total Amount</span>
+                        <strong>₹{{ order.total }}</strong>
+                    </div>
+
+                </div>
+
+                <aside class="history-pickup">
+
+                    <span>PICKUP TOKEN</span>
+
+                    <strong>{{ order.pickup_token }}</strong>
+
+                    {% if order.status == "completed" %}
+                        <p>This order has been completed.</p>
+                    {% elif order.status == "cancelled" %}
+                        <p>This order has been cancelled.</p>
+                    {% else %}
+                        <p>Show this token when collecting your order.</p>
+                    {% endif %}
+
+                </aside>
+
+            </div>
+
+        </article>
+
+        {% empty %}
+
+        <div class="history-empty">
+            <div>🛍️</div>
+            <h2>No orders yet</h2>
+            <p>Your previous orders will appear here.</p>
+
+            <a href="{% url 'home' %}">
+                Explore Menu
+            </a>
+        </div>
+
+        {% endfor %}
+
+    </main>
+
+</body>
+</html>

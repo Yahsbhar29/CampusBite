@@ -45,6 +45,13 @@ def home(request):
         {
             "outlets": outlets,
             "cart_count": cart_count,
+            "ga4_local_test_enabled": (
+                __import__("django.conf", fromlist=["settings"]).settings.DEBUG
+                and request.get_host() == "127.0.0.1:8002"
+                and __import__("os").environ.get("GA4_LOCAL_TEST") == "1"
+                and not request.user.is_authenticated
+                and not request.GET
+            ),
         }
     )
 
@@ -1079,3 +1086,32 @@ def about(request):
 
 def blog(request):
     return render(request, "core/blog.html")
+
+
+# =========================================================
+# MY ORDERS
+# =========================================================
+
+def my_orders(request):
+
+    if not request.user.is_authenticated:
+        return redirect("login")
+
+    orders = Order.objects.filter(
+        user=request.user
+    ).prefetch_related(
+        "items__menu_item__outlet"
+    ).order_by("-created_at", "-id")
+
+    response = render(
+        request,
+        "core/my_orders.html",
+        {
+            "orders": orders,
+        }
+    )
+
+    response["Cache-Control"] = "private, no-store"
+    response["X-Robots-Tag"] = "noindex, nofollow"
+
+    return response

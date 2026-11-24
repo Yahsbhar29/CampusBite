@@ -1,5 +1,5 @@
 {% if ga4_local_test_enabled %}
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-E83V005MP2"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-N0D68B1VWR"></script>
 <script>
     window.dataLayer = window.dataLayer || [];
 
@@ -9,10 +9,15 @@
 
     gtag('js', new Date());
 
-    gtag('config', 'G-E83V005MP2', {
+    gtag('config', 'G-N0D68B1VWR', {
         send_page_view: false,
         allow_google_signals: false,
         allow_ad_personalization_signals: false
+    });
+
+    gtag('event', 'campusbite_test', {
+        test_type: 'local_verification',
+        debug_mode: true
     });
 </script>
 {% endif %}
