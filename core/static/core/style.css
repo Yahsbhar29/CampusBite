@@ -3460,3 +3460,139 @@ footer .footer-container p {
         padding: 30px 16px;
     }
 }
+
+
+/* CHECKOUT PAYMENT METHODS */
+
+.payment-methods {
+    border: 0;
+    padding: 0;
+    margin: 22px 0;
+    min-width: 0;
+}
+
+.payment-methods legend {
+    font-size: 15px;
+    font-weight: 700;
+    color: #10233f;
+    margin-bottom: 12px;
+}
+
+.payment-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px;
+    margin-bottom: 10px;
+    border: 1px solid #dce4ed;
+    border-radius: 10px;
+    background: #ffffff;
+}
+
+.payment-option input {
+    accent-color: #1969a6;
+    width: 17px;
+    height: 17px;
+    margin-top: 3px;
+    flex-shrink: 0;
+}
+
+.payment-option strong {
+    display: block;
+    font-size: 14px;
+    color: #10233f;
+}
+
+.payment-option p {
+    font-size: 12px;
+    line-height: 1.5;
+    color: #475569;
+    margin: 5px 0 0;
+}
+
+.payment-selected {
+    background: #eff7ff;
+    border-color: #1969a6;
+    cursor: pointer;
+}
+
+.payment-disabled {
+    background: #f8fafc;
+    cursor: not-allowed;
+}
+
+.payment-coming-soon {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 4px 9px;
+    border-radius: 5px;
+    background: #e2e8f0;
+    color: #475569;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+
+/* ORDER HISTORY PAYMENT DETAILS */
+
+.history-payment {
+    padding: 16px;
+    margin: 16px 0;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    text-align: left;
+}
+
+.history-payment-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 13px;
+    color: #475569;
+}
+
+.history-payment-row + .history-payment-row {
+    margin-top: 12px;
+}
+
+.history-payment-row strong {
+    color: #10233f;
+}
+
+.payment-status {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.payment-pending {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.payment-paid {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.payment-unknown {
+    background: #e2e8f0;
+    color: #475569;
+}
+
+
+.payment-instruction {
+    margin-top: 14px;
+    padding: 12px;
+    border-radius: 8px;
+    background: #eff7ff;
+    color: #155a91;
+    font-size: 13px;
+    line-height: 1.6;
+    text-align: center;
+}

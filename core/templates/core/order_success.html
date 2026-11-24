@@ -21,7 +21,7 @@
 
     <link
         rel="stylesheet"
-        href="{% static 'core/style.min.css' %}?v=20261125-2"
+        href="{% static 'core/style.min.css' %}?v=20261125-5"
     >
 
     <link rel="icon" type="image/svg+xml" href="{% static 'core/favicon.svg' %}">
@@ -90,6 +90,28 @@
 
         </div>
 
+
+        <div class="history-payment">
+
+            <div class="history-payment-row">
+                <span>Payment Method</span>
+                <strong>{{ order.get_payment_method_display }}</strong>
+            </div>
+
+            <div class="history-payment-row">
+                <span>Payment Status</span>
+                <span class="payment-status payment-{{ order.payment_status }}">
+                    {{ order.get_payment_status_display }}
+                </span>
+            </div>
+
+            {% if order.payment_method == "store" and order.payment_status == "pending" and order.status != "cancelled" %}
+            <div class="payment-instruction">
+                Pay ₹{{ order.total }} when collecting your order.
+            </div>
+            {% endif %}
+
+        </div>
 
         <p style="margin-top: 20px;">
 

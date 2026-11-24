@@ -74,6 +74,31 @@ class MenuItem(models.Model):
 
 class Order(models.Model):
 
+    PAYMENT_METHOD_CHOICES = [
+        ("unknown", "Not Recorded"),
+        ("store", "Pay at Store"),
+        ("online", "Pay Online"),
+    ]
+
+    PAYMENT_STATUS_CHOICES = [
+        ("unknown", "Not Recorded"),
+        ("pending", "Payment Pending"),
+        ("paid", "Paid"),
+    ]
+
+    payment_method = models.CharField(
+        max_length=20,
+        choices=PAYMENT_METHOD_CHOICES,
+        default="unknown"
+    )
+
+    payment_status = models.CharField(
+        max_length=20,
+        choices=PAYMENT_STATUS_CHOICES,
+        default="unknown"
+    )
+
+
     STATUS_CHOICES = [
         ("placed", "Order Placed"),
         ("preparing", "Preparing"),

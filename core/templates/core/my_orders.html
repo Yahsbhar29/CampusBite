@@ -11,7 +11,7 @@
     <meta name="description" content="View your CampusBite order history and pickup tokens.">
     <meta name="robots" content="noindex, nofollow">
 
-    <link rel="stylesheet" href="{% static 'core/style.min.css' %}?v=20261125-2">
+    <link rel="stylesheet" href="{% static 'core/style.min.css' %}?v=20261125-5">
     <link rel="icon" type="image/svg+xml" href="{% static 'core/favicon.svg' %}">
 </head>
 
@@ -106,6 +106,22 @@
                     </div>
 
                     {% endfor %}
+
+                    <div class="history-payment">
+
+                        <div class="history-payment-row">
+                            <span>Payment Method</span>
+                            <strong>{{ order.get_payment_method_display }}</strong>
+                        </div>
+
+                        <div class="history-payment-row">
+                            <span>Payment Status</span>
+                            <span class="payment-status payment-{{ order.payment_status }}">
+                                {{ order.get_payment_status_display }}
+                            </span>
+                        </div>
+
+                    </div>
 
                     <div class="history-total">
                         <span>Total Amount</span>

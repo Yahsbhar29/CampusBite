@@ -971,6 +971,12 @@ def checkout(request):
 
     if request.method == "POST":
 
+        payment_method = request.POST.get("payment_method")
+
+        if payment_method != "store":
+            return redirect("checkout")
+
+
         token = (
             "CB-"
             + uuid.uuid4().hex[:6].upper()
@@ -983,7 +989,9 @@ def checkout(request):
 
             total=total,
 
-            status="placed"
+            status="placed",
+            payment_method="store",
+            payment_status="pending"
         )
 
         # =================================================

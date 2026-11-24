@@ -60,11 +60,15 @@ class OrderAdmin(admin.ModelAdmin):
         "user",
         "total",
         "status",
+        "payment_method",
+        "payment_status",
         "created_at",
     )
 
     list_filter = (
         "status",
+        "payment_method",
+        "payment_status",
         "created_at",
     )
 
