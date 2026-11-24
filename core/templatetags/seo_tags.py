@@ -1,6 +1,7 @@
 import json
 
 from django import template
+from django.conf import settings
 from django.urls import reverse
 from django.utils.html import format_html
 from django.utils.safestring import mark_safe
@@ -114,3 +115,19 @@ def article_schema(context):
     }
 
     return render_schema(data)
+
+
+@register.simple_tag(takes_context=True)
+def canonical_url(context):
+    request = context["request"]
+    site_url = settings.SEO_SITE_URL
+
+    if not site_url:
+        return ""
+
+    canonical = site_url + request.path
+
+    return format_html(
+        '<link rel="canonical" href="{}">',
+        canonical
+    )
