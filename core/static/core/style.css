@@ -531,7 +531,7 @@ button {
             rgba(8, 20, 35, 0.78),
             rgba(8, 20, 35, 0.12)
         ),
-        url("https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1200&q=85");
+        url("images/hero-food.webp");
 
     background-size: cover;
 
@@ -587,7 +587,7 @@ button {
     letter-spacing: 1px;
 }
 
-.food-overlay h3 {
+.food-overlay h2 {
     font-size: 27px;
 
     letter-spacing: -0.7px;
@@ -3002,4 +3002,175 @@ footer {
     }
 
 }
+}
+
+/* SEO Breadcrumb Navigation */
+
+.breadcrumb {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+    font-size: 14px;
+    color: #667085;
+}
+
+.breadcrumb a {
+    color: #2563eb;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.breadcrumb a:hover {
+    text-decoration: underline;
+}
+
+.breadcrumb [aria-current="page"] {
+    color: #10233f;
+    font-weight: 500;
+}
+
+/* ==========================================
+   SEO CONTENT PAGES
+========================================== */
+
+.seo-content-page {
+    max-width: 950px;
+    margin: 45px auto;
+    padding: 45px;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 20px;
+    color: #10233f;
+}
+
+.seo-content-page h1 {
+    font-size: clamp(30px, 5vw, 44px);
+    line-height: 1.2;
+    margin: 18px 0;
+    letter-spacing: -1.2px;
+}
+
+.seo-content-page h2 {
+    font-size: 26px;
+    margin: 35px 0 15px;
+    line-height: 1.4;
+}
+
+.seo-content-page h3 {
+    font-size: 20px;
+    margin: 24px 0 12px;
+}
+
+.seo-content-page p,
+.seo-content-page li {
+    font-size: 16px;
+    line-height: 1.9;
+    color: #475467;
+}
+
+.seo-content-page p {
+    margin-bottom: 18px;
+}
+
+.seo-content-page ul,
+.seo-content-page ol {
+    padding-left: 25px;
+    margin-bottom: 24px;
+}
+
+.seo-content-page a {
+    color: #2563eb;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.seo-content-page .content-intro {
+    font-size: 20px;
+    color: #667085;
+    margin-bottom: 30px;
+}
+
+.seo-content-page .article-meta {
+    font-size: 14px;
+    color: #667085;
+}
+
+.content-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    align-items: center;
+}
+
+.content-nav a {
+    text-decoration: none;
+    font-weight: 600;
+    color: #10233f;
+}
+
+.content-nav a:hover {
+    color: #2563eb;
+}
+
+.seo-content-page .content-cta {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 15px 25px;
+    background: #2563eb;
+    color: white;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+@media (max-width: 768px) {
+    .seo-content-page {
+        margin: 20px 15px;
+        padding: 24px;
+        border-radius: 14px;
+    }
+
+    .content-nav {
+        gap: 12px;
+        font-size: 13px;
+    }
+
+    .seo-content-page h2 {
+        font-size: 23px;
+    }
+}
+
+
+/* =========================================================
+   ACCESSIBILITY CONTRAST IMPROVEMENTS
+========================================================= */
+
+.food-hero .hero-text > p,
+.food-hero .quick-links > span,
+.outlets-section .section-header p,
+.food-outlet-card .outlet-info > p,
+.food-outlet-card .outlet-bottom > span:first-child,
+.how-section .step p {
+    color: #475569;
+}
+
+.food-outlet-card .outlet-bottom > span:last-child {
+    color: #155a91;
+}
+
+.food-outlet-card .rating {
+    color: #166534;
+    background-color: #dcfce7;
+}
+
+.food-outlet-card .open-badge {
+    color: #166534;
+    background-color: #ffffff;
+}
+
+footer .copyright,
+footer .footer-container p {
+    color: #b8c5d6;
 }

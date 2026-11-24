@@ -1,5 +1,6 @@
 
 {% load static %}
+{% load seo_tags %}
 
 <!DOCTYPE html>
 <html lang="en">
@@ -40,9 +41,14 @@
     <!-- EXISTING STYLESHEET -->
     <link
         rel="stylesheet"
-        href="{% static 'core/style.css' %}"
+        href="{% static 'core/style.min.css' %}"
     >
 
+    <!-- SEO STRUCTURED DATA -->
+    {% website_schema %}
+
+    <link rel="icon" type="image/svg+xml" href="{% static 'core/favicon.svg' %}">
+    <link rel="preload" as="image" href="{% static 'core/images/hero-food.webp' %}" fetchpriority="high">
 </head>
 
 
@@ -305,9 +311,9 @@
                         CAMPUS FAVOURITE
                     </span>
 
-                    <h3>
+                    <h2>
                         Order your favourites.
-                    </h3>
+                    </h2>
 
                     <p>
                         Freshly prepared. Ready when you are.
@@ -909,6 +915,15 @@
 
 
         <div class="footer-links">
+
+            <a href="{% url 'about' %}">
+                About Us
+            </a>
+
+            <a href="{% url 'blog' %}">
+                Blog
+            </a>
+
 
             <a href="#outlets">
                 Outlets

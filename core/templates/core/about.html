@@ -1,0 +1,150 @@
+{% load static %}
+{% load seo_tags %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>About Us | Campus Food Ordering | CampusBite</title>
+
+    <meta name="description" content="Learn about CampusBite, a student-developed campus food ordering website designed for convenient food ordering and pickup at Bennett University.">
+
+    <meta name="robots" content="index, follow">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="About CampusBite">
+    <meta property="og:description" content="Discover our student-developed campus food ordering platform.">
+    <meta property="og:site_name" content="CampusBite">
+
+    <link rel="stylesheet" href="{% static 'core/style.min.css' %}">
+
+    {% breadcrumb_schema "About Us" %}
+    <link rel="icon" type="image/svg+xml" href="{% static 'core/favicon.svg' %}">
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="nav-container">
+        <a href="{% url 'home' %}" class="logo">
+            Campus<span>Bite</span>
+        </a>
+
+        <nav class="content-nav">
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'about' %}">About Us</a>
+            <a href="{% url 'blog' %}">Blog</a>
+        </nav>
+    </div>
+</header>
+
+<main class="seo-content-page">
+
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="{% url 'home' %}">Home</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">About Us</span>
+    </nav>
+
+    <span class="section-label">OUR STORY</span>
+
+    <h1>About CampusBite</h1>
+
+    <p class="content-intro">
+        Making campus food ordering simpler, smarter and more convenient.
+    </p>
+
+    <h2>Who We Are</h2>
+
+    <p>
+        CampusBite is a student-developed campus food ordering website
+        designed around the everyday needs of Bennett University students.
+        Our project brings campus food outlets, menus and ordering features
+        together in one convenient digital platform.
+    </p>
+
+    <p>
+        University life often involves managing lectures, assignments,
+        examinations and extracurricular activities. Finding time to explore
+        food options and place orders can sometimes become inconvenient.
+        CampusBite aims to simplify this experience through an accessible
+        and user-friendly website.
+    </p>
+
+    <h2>Our Mission</h2>
+
+    <p>
+        Our mission is to improve the student food ordering experience
+        by making campus menus easier to discover and food orders easier
+        to manage. We aim to reduce unnecessary waiting and help students
+        make informed decisions about their meals.
+    </p>
+
+    <h2>What CampusBite Offers</h2>
+
+    <ul>
+        <li>Browse campus food outlets and available menus.</li>
+        <li>Search for food items and preferred outlets.</li>
+        <li>Explore different food categories and menu prices.</li>
+        <li>Customize eligible pizza orders.</li>
+        <li>Manage selected food items through a shopping cart.</li>
+        <li>Receive a digital pickup token after placing an order.</li>
+    </ul>
+
+    <h2>How CampusBite Works</h2>
+
+    <p>
+        Students can explore available food options, select their preferred
+        items and add them to their cart. After completing the checkout
+        process, the website generates a unique pickup token associated
+        with the order.
+    </p>
+
+    <p>
+        The pickup system is designed to make order identification
+        straightforward and support a more organized campus food
+        collection experience.
+    </p>
+
+    <h2>Our Vision</h2>
+
+    <p>
+        We envision a more connected campus dining experience supported
+        by technology. CampusBite is an academic project that demonstrates
+        how digital solutions can address everyday student challenges.
+        Future improvements may include expanded outlet participation,
+        better order management and additional accessibility features.
+    </p>
+
+    <p>
+        Explore our <a href="{% url 'home' %}">campus food ordering website</a>
+        or read our <a href="{% url 'blog' %}">campus food ordering guide</a>
+        to learn more.
+    </p>
+
+    <a href="{% url 'home' %}" class="content-cta">
+        Explore CampusBite
+    </a>
+
+</main>
+
+<footer>
+    <div class="footer-container">
+        <a href="{% url 'home' %}" class="logo footer-logo">
+            Campus<span>Bite</span>
+        </a>
+
+        <div class="footer-links">
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'about' %}">About Us</a>
+            <a href="{% url 'blog' %}">Blog</a>
+        </div>
+
+        <span class="copyright">© 2026 CampusBite</span>
+    </div>
+</footer>
+
+</body>
+</html>

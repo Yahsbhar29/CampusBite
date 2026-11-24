@@ -5,6 +5,15 @@ from . import views
 
 urlpatterns = [
 
+    path("about/", views.about, name="about"),
+
+    path(
+        "blog/campus-food-ordering/",
+        views.blog,
+        name="blog"
+    ),
+
+
     # =====================================================
     # HOME
     # =====================================================

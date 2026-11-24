@@ -1,5 +1,6 @@
 
 {% load static %}
+{% load seo_tags %}
 
 <!DOCTYPE html>
 <html lang="en">
@@ -56,9 +57,13 @@
     <!-- EXISTING STYLESHEET -->
     <link
         rel="stylesheet"
-        href="{% static 'core/style.css' %}"
+        href="{% static 'core/style.min.css' %}"
     >
 
+    <!-- SEO STRUCTURED DATA -->
+    {% breadcrumb_schema category_name %}
+
+    <link rel="icon" type="image/svg+xml" href="{% static 'core/favicon.svg' %}">
 </head>
 
 
@@ -176,6 +181,13 @@
         <!-- =================================================
              PAGE HEADING
         ================================================== -->
+
+
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="{% url 'home' %}">Home</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">{{ category_name }}</span>
+        </nav>
 
         <div class="search-heading">
 

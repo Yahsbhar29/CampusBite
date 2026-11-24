@@ -1064,3 +1064,18 @@ def order_success(request, token):
             "order": order,
         }
     )
+
+# =========================================================
+# ABOUT US
+# =========================================================
+
+def about(request):
+    return render(request, "core/about.html")
+
+
+# =========================================================
+# SEO BLOG
+# =========================================================
+
+def blog(request):
+    return render(request, "core/blog.html")
