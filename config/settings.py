@@ -94,11 +94,20 @@ WSGI_APPLICATION = 'config.wsgi.application'
 
 
 # DATABASE
+# DATABASE CONFIGURATION
+# PostgreSQL on Render, SQLite locally
+import dj_database_url
+
+if os.environ.get("RENDER") == "true" and not os.environ.get("DATABASE_URL"):
+    raise RuntimeError("DATABASE_URL is required on Render.")
+
+
+
 DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
-    }
+    "default": dj_database_url.config(
+        default=f"sqlite:///{BASE_DIR / 'db.sqlite3'}",
+        conn_max_age=0
+    )
 }
 
 
@@ -191,3 +200,23 @@ X_FRAME_OPTIONS = 'DENY'
 SEO_SITE_URL = os.environ.get(
     "DJANGO_SITE_URL", ""
 ).strip().rstrip("/")
+
+
+# RENDER HOSTING CONFIGURATION
+RENDER_EXTERNAL_HOSTNAME = os.environ.get(
+    "RENDER_EXTERNAL_HOSTNAME", ""
+).strip()
+
+if RENDER_EXTERNAL_HOSTNAME:
+    ALLOWED_HOSTS.append(RENDER_EXTERNAL_HOSTNAME)
+
+    CSRF_TRUSTED_ORIGINS = [
+        f"https://{RENDER_EXTERNAL_HOSTNAME}"
+    ]
+
+    SECURE_PROXY_SSL_HEADER = (
+        "HTTP_X_FORWARDED_PROTO", "https"
+    )
+
+    if not SEO_SITE_URL:
+        SEO_SITE_URL = f"https://{RENDER_EXTERNAL_HOSTNAME}"
