@@ -4,7 +4,6 @@ from . import views
 
 
 urlpatterns = [
-    path("ga4-test/", views.ga4_live_test, name="ga4_live_test"),
 
     path("my-orders/", views.my_orders, name="my_orders"),
 

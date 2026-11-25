@@ -1123,27 +1123,3 @@ def my_orders(request):
     response["X-Robots-Tag"] = "noindex, nofollow"
 
     return response
-
-
-# Temporary staff-only GA4 verification page
-from django.contrib.admin.views.decorators import staff_member_required
-from django.views.decorators.cache import never_cache
-from django.views.decorators.csrf import csrf_protect
-from django.views.decorators.http import require_http_methods
-
-
-@staff_member_required
-@never_cache
-@csrf_protect
-@require_http_methods(["GET", "POST"])
-def ga4_live_test(request):
-    response = render(
-        request,
-        "core/ga4_live_test.html",
-        {
-            "consent": request.method == "POST"
-            and request.POST.get("consent") == "yes"
-        }
-    )
-    response["X-Robots-Tag"] = "noindex, nofollow"
-    return response
